@@ -1,0 +1,9 @@
+[package]
+name = "base64"
+version = "0.1.0"
+description = "Standard and URL-safe Base64 encoding and decoding"
+license = "MIT"
+repository = "https://github.com/fero-crates/base64"
+authors = ["Fero Contributors"]
+categories = ["encoding"]
+keywords = ["base64", "encoding", "rfc4648"]
