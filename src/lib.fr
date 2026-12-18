@@ -1,5 +1,4 @@
-//! Encoding and decoding base64 (RFC 4648), with the API of Rust's
-//! `base64` crate (0.22).
+//! Encoding and decoding base64 (RFC 4648).
 //!
 //! An [`Engine`](crate::engine::Engine) encodes and decodes; the
 //! usual engines are constants in [`crate::engine::general_purpose`],
@@ -14,10 +13,9 @@
 //! | `BASE64_URL_SAFE_NO_PAD` | `A-Z a-z 0-9 - _` | none written, none allowed |
 //!
 //! Inputs are anything that is `AsRef<[u8]>` (`&str`, `String`, `&[u8]`,
-//! `Vec<u8>`). Decoding is strict as in the crate: no whitespace, the
-//! padding as the engine's
-//! [`DecodePaddingMode`](crate::engine::DecodePaddingMode) says, and no
-//! stray bits in the last symbol.
+//! `Vec<u8>`). Decoding is strict: no whitespace, the padding as the
+//! engine's [`DecodePaddingMode`](crate::engine::DecodePaddingMode)
+//! specifies, and no stray bits in the last symbol.
 //!
 //! # Examples
 //!
@@ -44,13 +42,14 @@
 //! assert_eq!(e.decode("O4JgP4w").unwrap(), b"hello");
 //! ```
 
-pub use self::engine::Engine;
 use std::{
     convert::From,
     error::Error,
     fmt::{self, Display, Formatter},
     option::Option::{self, None, Some},
 };
+
+pub use self::engine::Engine;
 
 /// The error returned when base64 input cannot be decoded.
 ///
@@ -325,7 +324,6 @@ pub mod alphabet {
 
 /// Engines: the [`Engine`] trait and the [`GeneralPurpose`] engine.
 pub mod engine {
-    use super::{DecodeError, DecodeSliceError, EncodeSliceError, alphabet::Alphabet};
     use std::{
         convert::AsRef,
         default::Default,
@@ -335,6 +333,8 @@ pub mod engine {
         string::String,
         vec::Vec,
     };
+
+    use super::{DecodeError, DecodeSliceError, EncodeSliceError, alphabet::Alphabet};
 
     /// How decoding treats `=` padding.
     #[derive(Clone, Copy, Debug, PartialEq, Eq)]
