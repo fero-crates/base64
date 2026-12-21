@@ -42,6 +42,8 @@
 //! assert_eq!(e.decode("O4JgP4w").unwrap(), b"hello");
 //! ```
 
+#![deny(missing_docs)]
+
 use std::{
     convert::From,
     error::Error,
