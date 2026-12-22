@@ -644,9 +644,8 @@ pub mod engine {
         fn internal_encode(&self, input: &[u8], output: &mut Vec<u8>) {
             let n = input.len();
             let start = output.len();
-            let len = match super::encoded_len(n, self.config.encode_padding) {
-                Some(l) => l,
-                None => panic!("base64: input too long"),
+            let Some(len) = super::encoded_len(n, self.config.encode_padding) else {
+                panic!("base64: input too long");
             };
             output.resize(start + len, 0u8);
             let out = &mut output.as_mut_slice()[start..];
